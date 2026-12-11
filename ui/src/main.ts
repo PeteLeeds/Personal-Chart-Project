@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 
 import { environment } from './environments/environment';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -8,7 +8,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -23,9 +22,8 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
     providers: [
-        importProvidersFrom(BrowserModule, AppRoutingModule, FormsModule, CommonModule, ReactiveFormsModule, MatDatepickerModule, MatMomentDateModule, FontAwesomeModule, MatSelectModule, MatFormFieldModule, ClipboardModule, MatProgressSpinnerModule, MatRadioModule),
+        provideZoneChangeDetection(),importProvidersFrom(BrowserModule, AppRoutingModule, FormsModule, CommonModule, ReactiveFormsModule, MatDatepickerModule, MatMomentDateModule, FontAwesomeModule, MatSelectModule, MatFormFieldModule, ClipboardModule, MatProgressSpinnerModule, MatRadioModule),
         provideHttpClient(withInterceptorsFromDi()),
-        provideAnimations()
     ]
 })
   .catch(err => console.error(err));
