@@ -3,7 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SongDisplayComponent } from './song-display.component';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 
 describe('SongDisplayComponent', () => {
   let component: SongDisplayComponent;
@@ -15,7 +16,8 @@ describe('SongDisplayComponent', () => {
     providers: [
       provideHttpClient(withInterceptorsFromDi()),
       provideHttpClientTesting(),
-      provideRouter([])
+      provideRouter([]),
+      { provide: ActivatedRoute, useValue: { params: of({ id: 'song-123' }) } }
     ]
 })
     .compileComponents();
